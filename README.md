@@ -1,0 +1,38 @@
+# Konbini Print MCP + Agent Skill
+
+コンビニを選び、正規のサイトで文書を登録し、**番号・期限・公式QR**を受け取るためのツール。非公式で、店舗やプリントサービス各社とは無関係です。
+
+**MCP単体でファイル送信・発券はしません。** MCPは店舗の振り分けと発券結果の整形を担当し、Skillを読んだエージェントが、利用者から許可されたブラウザで正規の画面を操作します。ブラウザ連携がない場合は案内までです。非公開API、ログイン回避、一括登録、店頭決済は実装していません。
+
+| 対応チェーン | 提供元 | 店頭で使うもの |
+| --- | --- | --- |
+| セブン-イレブン | かんたんnetprint | 予約番号＋公式QR |
+| ファミマ・ローソン・ミニストップ・ポプラ | シャープ | ユーザー番号＋公式QR。店舗側の読取り機種により番号入力 |
+| デイリーヤマザキ・セイコーマート | 京セラ | プリントコード。公式の店頭用QRは未確認 |
+
+個別店舗の対応は提供元の店舗情報を確認してください。シャープのPDF登録・発券・QR保存を実サービスで確認済み。富士フイルムBIと京セラは公式手順を掲載しており、実サービスでの登録は未検証。マルチコピー機での実機スキャンは未検証です。
+
+## セットアップ
+
+Node.js 20 以上と、ファイル選択が可能なブラウザ連携を使います。
+
+```sh
+git clone https://github.com/hayato0259/konbini-print-mcp.git
+cd konbini-print-mcp
+npm ci
+npm test
+codex mcp add konbini-print -- node "$PWD/server.mjs"
+npx skills add hayato0259/konbini-print-mcp --skill konbini-print
+```
+
+または MCP クライアントの stdio 設定で `command: "node"`、`args: ["/絶対パス/server.mjs"]`。Skillのみでも[対応表](konbini-print/providers.md)とブラウザ機能で使用できます。
+
+## 使い方
+
+> このPDFをファミマでA4白黒印刷できるようにして。番号と公式QRをください。
+
+MCP: `list_convenience_stores` → `plan_print_registration` → **クライアントのブラウザで登録** → `format_print_receipt`（任意）。最後のツールは画面から読んだ値のみを包み、発券のネット検証やQR生成は行いません。番号の利用可否やQRの公式性は提供元画面を根拠にしてください。予約番号・有効なQR・文書は公開リポジトリ、ログ、共有チャンネルに入れません。個人情報を含む文書は、外部登録前に確認してください。
+
+## 既存実装との関係
+
+[RYO1223/skills の netprint](https://github.com/RYO1223/skills/tree/main/netprint) はセブン・ファミマ・ローソンのブラウザ手順と番号・QRの返却が重複します。本リポジトリの差分は7チェーンのルーティングと、提供元発券結果の共通MCP形式です。既存コードは流用していません。

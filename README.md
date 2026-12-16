@@ -35,4 +35,7 @@ MCP: `list_convenience_stores` → `plan_print_registration` → **クライア�
 
 ## 既存実装との関係
 
-[RYO1223/skills の netprint](https://github.com/RYO1223/skills/tree/main/netprint) はセブン・ファミマ・ローソンのブラウザ手順と番号・QRの返却が重複します。本リポジトリの差分は7チェーンのルーティングと、提供元発券結果の共通MCP形式です。既存コードは流用していません。
+- [Terry-Blossom/NetPrintConnect](https://github.com/Terry-Blossom/NetPrintConnect/blob/master/README.md) は、セブンとシャープ系4チェーンの計5チェーンに対応する既存のMCP・CLIです。番号・期限・QRの取得まで重複します。先方はヘッドレスのアップロード機能を提供します（READMEで確認、実行未検証）。
+- [RYO1223/skills の netprint](https://github.com/RYO1223/skills/tree/main/netprint) は、セブン・ファミマ・ローソン向けの既存のブラウザ操作スキルです。
+
+本プロジェクトではデイリーヤマザキ・セイコーマートの京セラ系ルートを含め、選んだ1件の提供元だけをクライアントのブラウザで操作します。MCPは振り分けと結果整形のみを担当し、ヘッドレス発券はしません。既存コードは流用していません。
